@@ -1,0 +1,121 @@
+{% extends "crm/base.html" %}
+
+{% block title %}Dashboard | Pharmacy CRM{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
+  <div>
+    <h1 class="h3 mb-1">Dashboard</h1>
+    <div class="text-secondary">Аналітика продажів, клієнтів і складу</div>
+  </div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <form method="get" class="row g-3 align-items-end">
+      <div class="col-6 col-md-2">
+        <label class="form-label">Limit</label>
+        <input type="number" name="limit" value="{{ filters.limit }}">
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label">Min revenue</label>
+        <input type="number" step="0.01" name="min_revenue" value="{{ filters.min_revenue }}">
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label">Min orders</label>
+        <input type="number" name="min_orders" value="{{ filters.min_orders }}">
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label">Min spend</label>
+        <input type="number" step="0.01" name="min_spend" value="{{ filters.min_spend }}">
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label">Min amount</label>
+        <input type="number" name="min_amount" value="{{ filters.min_amount }}">
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label">Low stock</label>
+        <input type="number" name="threshold" value="{{ filters.threshold }}">
+      </div>
+      <div class="col-12 d-flex flex-wrap gap-2">
+        <button class="btn btn-primary" type="submit">Apply</button>
+        <a class="btn btn-outline-secondary" href="{% url 'dashboard' %}">Reset</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% if kpis %}
+<div class="row g-3 mb-4">
+  <div class="col-12 col-md-3">
+    <div class="card">
+      <div class="card-body">
+        <div class="text-secondary small">Revenue mean</div>
+        <div class="h4 mb-0">{{ kpis.revenue_mean|floatformat:2|default:"0" }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-3">
+    <div class="card">
+      <div class="card-body">
+        <div class="text-secondary small">Revenue max</div>
+        <div class="h4 mb-0">{{ kpis.revenue_max|floatformat:2|default:"0" }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-3">
+    <div class="card">
+      <div class="card-body">
+        <div class="text-secondary small">Avg check (staff)</div>
+        <div class="h4 mb-0">{{ kpis.staff_avg_check_mean|floatformat:2|default:"0" }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-3">
+    <div class="card">
+      <div class="card-body">
+        <div class="text-secondary small">Low stock items</div>
+        <div class="h4 mb-0">{{ kpis.low_stock_items|default:"0" }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<div class="row g-3">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-body">{{ fig1|safe }}</div>
+    </div>
+  </div>
+  <div class="col-12 col-lg-6">
+    <div class="card">
+      <div class="card-body">{{ fig2|safe }}</div>
+    </div>
+  </div>
+  <div class="col-12 col-lg-6">
+    <div class="card">
+      <div class="card-body">{{ fig3|safe }}</div>
+    </div>
+  </div>
+  <div class="col-12 col-lg-6">
+    <div class="card">
+      <div class="card-body">{{ fig4|safe }}</div>
+    </div>
+  </div>
+  <div class="col-12 col-lg-6">
+    <div class="card">
+      <div class="card-body">{{ fig5|safe }}</div>
+    </div>
+  </div>
+  <div class="col-12">
+    <div class="card">
+      <div class="card-body">{{ fig6|safe }}</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

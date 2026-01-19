@@ -1,0 +1,11 @@
+<h1>confirmDeleteMedicine</h1>
+
+<p>delete "{{ object.name }}"?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">confirmDelete</button>
+</form>
+
+<br>
+<a href="{% url 'crm:medicine_detail' object.pk %}">cancelDelete</a>

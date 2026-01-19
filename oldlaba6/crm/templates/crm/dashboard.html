@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Pharmacy Dashboard</title>
+</head>
+<body>
+  <h1>Pharmacy Dashboard</h1>
+
+  <form method="get" style="margin-bottom: 20px;">
+    <label>limit: <input type="number" name="limit" value="{{ filters.limit }}"></label>
+    <label>min_revenue: <input type="number" step="0.01" name="min_revenue" value="{{ filters.min_revenue }}"></label>
+    <label>min_orders: <input type="number" name="min_orders" value="{{ filters.min_orders }}"></label>
+    <label>min_spend: <input type="number" step="0.01" name="min_spend" value="{{ filters.min_spend }}"></label>
+    <label>min_amount: <input type="number" name="min_amount" value="{{ filters.min_amount }}"></label>
+    <label>threshold: <input type="number" name="threshold" value="{{ filters.threshold }}"></label>
+    <button type="submit">Apply</button>
+  </form>
+
+  <div>{{ fig1|safe }}</div>
+  <div>{{ fig2|safe }}</div>
+  <div>{{ fig3|safe }}</div>
+  <div>{{ fig4|safe }}</div>
+  <div>{{ fig5|safe }}</div>
+  <div>{{ fig6|safe }}</div>
+</body>
+</html>

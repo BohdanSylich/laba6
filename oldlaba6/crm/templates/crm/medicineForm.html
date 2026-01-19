@@ -1,0 +1,17 @@
+<h1>medicineForm</h1>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <label for="id_name">medicineName</label>
+    {{ form.name }}
+
+    <label for="id_type">medicineType</label>
+    {{ form.type }}
+
+    <label for="id_price">medicinePrice</label>
+    {{ form.price }}
+
+    <br><br>
+    <button type="submit">saveMedicine</button>
+</form>

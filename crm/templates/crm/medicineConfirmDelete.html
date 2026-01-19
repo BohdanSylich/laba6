@@ -1,0 +1,23 @@
+{% extends "crm/base.html" %}
+
+{% block title %}Delete {{ object.name }} | Medicines{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
+  <div>
+    <h1 class="h3 mb-1">Delete medicine</h1>
+    <div class="text-secondary">This action can’t be undone</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <div class="mb-3">Delete <span class="fw-semibold">"{{ object.name }}"</span>?</div>
+    <form method="post" class="d-flex flex-wrap gap-2">
+      {% csrf_token %}
+      <button class="btn btn-danger" type="submit">Delete</button>
+      <a class="btn btn-outline-secondary" href="{% url 'crm:medicine_detail' object.pk %}">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

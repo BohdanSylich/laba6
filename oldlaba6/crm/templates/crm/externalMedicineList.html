@@ -1,0 +1,25 @@
+<h1>externalMedicineList</h1>
+
+<table border="1">
+    <tr>
+        <th>medicineId</th>
+        <th>medicineName</th>
+        <th>medicinePrice</th>
+        <th>actions</th>
+    </tr>
+
+    {% for medicine in medicines %}
+    <tr>
+        <td>{{ medicine.medicineId }}</td>
+        <td>{{ medicine.medicineName }}</td>
+        <td>{{ medicine.medicinePrice }}</td>
+        <td>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="medicineId" value="{{ medicine.medicineId }}">
+                <button type="submit">deleteMedicine</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>

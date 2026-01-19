@@ -1,0 +1,49 @@
+{% extends "crm/base.html" %}
+
+{% block title %}Medicines | Pharmacy CRM{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
+  <div>
+    <h1 class="h3 mb-1">Medicines</h1>
+    <div class="text-secondary">Список медикаментів у базі</div>
+  </div>
+  <a class="btn btn-primary" href="{% url 'crm:medicine_create' %}">Add medicine</a>
+</div>
+
+<div class="card">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th class="ps-3">Name</th>
+            <th>Type</th>
+            <th class="text-end">Price</th>
+            <th class="text-end pe-3">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for medicine in medicines %}
+          <tr>
+            <td class="ps-3 fw-semibold">
+              <a class="text-decoration-none" href="{% url 'crm:medicine_detail' medicine.pk %}">{{ medicine.name }}</a>
+            </td>
+            <td class="text-secondary">{{ medicine.type|default:"—" }}</td>
+            <td class="text-end">{{ medicine.price }}</td>
+            <td class="text-end pe-3">
+              <a class="btn btn-sm btn-outline-secondary" href="{% url 'crm:medicine_edit' medicine.pk %}">Edit</a>
+              <a class="btn btn-sm btn-outline-danger" href="{% url 'crm:medicine_delete' medicine.pk %}">Delete</a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4" class="text-center text-secondary py-5">No medicines yet</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

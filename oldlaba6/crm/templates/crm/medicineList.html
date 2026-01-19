@@ -1,0 +1,13 @@
+<h1>medicineList</h1>
+
+<p><a href="{% url 'crm:medicine_create' %}">createMedicine</a></p>
+
+<ul>
+    {% for medicine in medicines %}
+        <li>
+            <a href="{% url 'crm:medicine_detail' medicine.pk %}">
+                {{ medicine.name }} — {{ medicine.price }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>

@@ -1,0 +1,37 @@
+{% extends "crm/base.html" %}
+
+{% block title %}Medicine form | Pharmacy CRM{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
+  <div>
+    <h1 class="h3 mb-1">Medicine</h1>
+    <div class="text-secondary">Create or edit medicine</div>
+  </div>
+  <a class="btn btn-outline-secondary" href="{% url 'crm:medicine_list' %}">Back</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <form method="post" class="row g-3">
+      {% csrf_token %}
+      <div class="col-12 col-md-6">
+        <label class="form-label" for="id_name">Name</label>
+        {{ form.name }}
+      </div>
+      <div class="col-12 col-md-6">
+        <label class="form-label" for="id_type">Type</label>
+        {{ form.type }}
+      </div>
+      <div class="col-12 col-md-4">
+        <label class="form-label" for="id_price">Price</label>
+        {{ form.price }}
+      </div>
+      <div class="col-12 d-flex flex-wrap gap-2">
+        <button class="btn btn-primary" type="submit">Save</button>
+        <a class="btn btn-outline-secondary" href="{% url 'crm:medicine_list' %}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

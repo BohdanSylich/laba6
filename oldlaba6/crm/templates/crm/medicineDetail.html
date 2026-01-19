@@ -1,0 +1,15 @@
+<h1>medicineDetail</h1>
+
+<p>medicineName: {{ medicine.name }}</p>
+<p>medicineType: {{ medicine.type }}</p>
+<p>medicinePrice: {{ medicine.price }}</p>
+
+<a href="{% url 'crm:medicine_edit' medicine.pk %}">editMedicine</a>
+
+<form method="post" action="{% url 'crm:medicine_delete' medicine.pk %}">
+    {% csrf_token %}
+    <button type="submit">deleteMedicine</button>
+</form>
+
+<br>
+<a href="{% url 'crm:medicine_list' %}">backToList</a>
